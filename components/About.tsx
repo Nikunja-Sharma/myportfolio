@@ -23,8 +23,15 @@ export const About: React.FC = () => {
                 <h2 className="text-2xl sm:text-3xl font-bold text-textPrimary mb-4">
                   Hello, I'm {name}
                 </h2>
-                <p className="text-lg text-textSecondary mb-6 leading-relaxed">
+                <p className="text-lg text-textSecondary mb-4 leading-relaxed">
                   {summary}
+                </p>
+                <p className="text-base text-textSecondary leading-relaxed">
+                  Most web applications fail because the backend was never designed to scale. 
+                  Authentication breaks, APIs slow down under load, and infrastructure becomes difficult to maintain. 
+                  I focus on building backend systems that remain stable as products grow — working on API architecture, 
+                  authentication systems, and cloud infrastructure that determine whether a product can scale beyond 
+                  its first few thousand users.
                 </p>
               </div>
 
@@ -54,6 +61,48 @@ export const About: React.FC = () => {
                   Career Highlights
                 </h3>
                 <div className="space-y-4">
+                  <div className="flex items-start gap-3">
+                    <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
+                    <div className="text-textSecondary">
+                      <p className="mb-2">
+                        <strong className="text-textPrimary">Rescued and delivered a critical OMS platform in 6 months at SytnWeb</strong> — 
+                        Joined a struggling project that was only 10% complete after 10–11 months. Took full ownership 
+                        of backend architecture and workflow design, restructured the entire system, and successfully 
+                        delivered a stable, scalable solution. Recognized with an increment for this turnaround achievement.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
+                    <div className="text-textSecondary">
+                      <p className="mb-2">
+                        <strong className="text-textPrimary">Built custom deployment platform at AppOpen</strong> — 
+                        Developed a Vercel-like auto-deployment system for React projects and a Loveable-style 
+                        product, creating internal tools that streamlined development workflows and accelerated 
+                        project delivery.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
+                    <div className="text-textSecondary">
+                      <p className="mb-2">
+                        <strong className="text-textPrimary">Developed gym management backend with fine-grained RBAC at AppOpen</strong> — 
+                        Built a complete authentication system with role-based access control (RBAC) during the 
+                        early days at AppOpen, implementing secure and scalable permission management.
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex items-start gap-3">
+                    <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
+                    <div className="text-textSecondary">
+                      <p className="mb-2">
+                        <strong className="text-textPrimary">Delivered e-commerce platform at Milaan Tech in 3 months</strong> — 
+                        Built and launched a complete t-shirt selling website from concept to production, 
+                        handling full-stack development and ensuring timely delivery.
+                      </p>
+                    </div>
+                  </div>
                   <div className="flex items-start gap-3">
                     <div className="w-1.5 h-1.5 bg-primary rounded-full mt-2 flex-shrink-0" />
                     <p className="text-textSecondary">
