@@ -168,20 +168,20 @@ export const SKILLS: SkillCategory[] = [
 export const PROJECTS: Project[] = [
   {
     id: "aquariusly",
-    title: "Aquariusly (APP)",
-    description: "AI-powered mobile application for aquarium management and fish care guidance",
-    techStack: ["Kotlin", "AI/ML", "Node.js", "MongoDB"],
+    title: "Aquariusly",
+    description: "Multi-LLM platform providing unified access to 300+ AI models including ChatGPT, Claude, Gemini, Grok, DeepSeek, and more",
+    techStack: ["React", "Node.js", "AI/ML APIs", "TypeScript"],
     features: [
-      "AI-powered fish identification and care recommendations",
-      "Aquarium monitoring and maintenance scheduling",
-      "Community features for aquarium enthusiasts",
-      "Real-time water quality tracking"
+      "Access to 300+ AI models with single subscription",
+      "Unified interface for ChatGPT, Claude, Gemini, Grok, DeepSeek, Mistral, Llama",
+      "Seamless model switching and response comparison",
+      "Enterprise-grade security with end-to-end encryption"
     ],
-    category: "mobile",
+    category: "web",
     featured: true,
     diagramType: 'ai',
     githubUrl: "https://github.com/nikunja-sarma/aquariusly-app",
-    liveUrl: "https://aquariusly.app",
+    liveUrl: "https://aquariusly.pro",
     imageUrl: "/images/projects/aquariusly.jpg"
   },
   {
