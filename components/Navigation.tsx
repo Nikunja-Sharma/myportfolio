@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { SocialMediaLinks } from './SocialMediaLinks';
 
 interface NavSection {
   id: string;
@@ -82,39 +83,44 @@ export const Navigation: React.FC<NavigationProps> = ({
           ))}
         </div>
 
-        {/* Contact Button - Hidden on small screens, shown on medium+ */}
-        <button 
-          onClick={() => handleSectionClick('contact')}
-          className="hidden md:block px-3 py-2 lg:px-4 border border-primary/50 text-primary text-xs font-mono uppercase tracking-widest hover:bg-primary/10 transition-colors"
-        >
-          Contact
-        </button>
+        {/* Right side: Social Links, Contact Button, and Mobile Menu */}
+        <div className="flex items-center gap-2 sm:gap-3 md:gap-4">
+          {/* Social Media Links - Always visible */}
+          <SocialMediaLinks size="sm" className="gap-1.5 sm:gap-2" />
 
-        {/* Mobile Hamburger Menu */}
-        <button
-          onClick={toggleMobileMenu}
-          className="lg:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1 relative z-50"
-          aria-label="Toggle mobile menu"
-          aria-expanded={isMobileMenuOpen}
-        >
-          <span 
-            className={`block w-5 h-0.5 bg-textPrimary transition-all duration-300 ${
-              isMobileMenuOpen ? 'rotate-45 translate-y-1.5' : ''
-            }`}
-          />
-          <span 
-            className={`block w-5 h-0.5 bg-textPrimary transition-all duration-300 ${
-              isMobileMenuOpen ? 'opacity-0' : ''
-            }`}
-          />
-          <span 
-            className={`block w-5 h-0.5 bg-textPrimary transition-all duration-300 ${
-              isMobileMenuOpen ? '-rotate-45 -translate-y-1.5' : ''
-            }`}
-          />
-        </button>
+          {/* Contact Button - Hidden on small screens, shown on medium+ */}
+          <button 
+            onClick={() => handleSectionClick('contact')}
+            className="hidden md:block px-3 py-2 lg:px-4 border border-primary/50 text-primary text-xs font-mono uppercase tracking-widest hover:bg-primary/10 transition-colors"
+          >
+            Contact
+          </button>
+
+          {/* Mobile Hamburger Menu */}
+          <button
+            onClick={toggleMobileMenu}
+            className="lg:hidden flex flex-col justify-center items-center w-8 h-8 space-y-1 relative z-50"
+            aria-label="Toggle mobile menu"
+            aria-expanded={isMobileMenuOpen}
+          >
+            <span 
+              className={`block w-5 h-0.5 bg-textPrimary transition-all duration-300 ${
+                isMobileMenuOpen ? 'rotate-45 translate-y-1.5' : ''
+              }`}
+            />
+            <span 
+              className={`block w-5 h-0.5 bg-textPrimary transition-all duration-300 ${
+                isMobileMenuOpen ? 'opacity-0' : ''
+              }`}
+            />
+            <span 
+              className={`block w-5 h-0.5 bg-textPrimary transition-all duration-300 ${
+                isMobileMenuOpen ? '-rotate-45 -translate-y-1.5' : ''
+              }`}
+            />
+          </button>
+        </div>
       </div>
-
       {/* Mobile Menu Overlay */}
       <div 
         className={`lg:hidden fixed top-0 left-0 w-full bg-black transition-all duration-300 z-40 ${
