@@ -3,6 +3,7 @@ import { Project } from '../types';
 import { MarketplaceDiagram, OMSDiagram, AuthDiagram, AiDiagram, CicdDiagram } from './diagrams/ArchitectureDiagrams';
 import { Check, Code2, Terminal } from 'lucide-react';
 import { MetricsChart } from './Visuals/MetricsChart';
+import { LinkPreview } from './ui/link-preview';
 
 interface ProjectSectionProps {
   project: Project;
@@ -47,9 +48,9 @@ export const ProjectSection: React.FC<ProjectSectionProps> = ({ project, index }
                   </span>
                 )}
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-textPrimary uppercase leading-tight">
-                {project.title}
-              </h2>
+            <LinkPreview url={project.liveUrl} className="text-2xl sm:text-3xl lg:text-4xl font-heading font-bold text-textPrimary uppercase leading-tight">
+         {project.title}
+        </LinkPreview>{" "}
               <p className="text-sm sm:text-base lg:text-lg text-textMuted leading-relaxed border-l-2 border-secondary pl-4 sm:pl-6">
                 {project.description}
               </p>
@@ -110,17 +111,34 @@ export const ProjectSection: React.FC<ProjectSectionProps> = ({ project, index }
 
           {/* Visual Side */}
           <div className="flex-1 w-full space-y-4 sm:space-y-6">
-            {/* Project Image or Diagram Card */}
+            {/* Project Image, Link Preview, or Diagram Card */}
             <div className="w-full aspect-[16/9] bg-surface border border-border rounded-lg relative overflow-hidden shadow-2xl group-hover:border-primary/50 transition-colors duration-500">
-               <div className="absolute top-2 left-2 sm:left-4 text-[10px] font-mono text-textMuted flex gap-1 sm:gap-2 z-10">
-                  <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-red-500/20 border border-red-500/50" />
-                  <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-yellow-500/20 border border-yellow-500/50" />
-                  <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-green-500/20 border border-green-500/50" />
+               {/* Mac-style top bar - always visible */}
+               <div className="absolute top-0 left-0 right-0 h-4 sm:h-5 bg-surface/95 backdrop-blur-sm border-b border-border z-10 flex items-center px-2 sm:px-4">
+                  <div className="flex gap-1 sm:gap-2">
+                    <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-red-500/20 border border-red-500/50" />
+                    <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-yellow-500/20 border border-yellow-500/50" />
+                    <div className="w-2 h-2 sm:w-3 sm:h-3 rounded-full bg-green-500/20 border border-green-500/50" />
+                  </div>
                </div>
                
-               {/* Project Image with Fallback */}
-               {project.imageUrl ? (
-                 <div className="w-full h-full relative">
+               {/* Show Link Preview if enabled */}
+               {project.linkpreview && project.liveUrl ? (
+                 <a
+                   href={project.liveUrl}
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   className="block w-full h-full mt-5 hover:opacity-95 transition-opacity duration-300"
+                 >
+                   <img
+                     src={`https://api.microlink.io/?url=${encodeURIComponent(project.liveUrl)}&screenshot=true&meta=false&embed=screenshot.url&colorScheme=dark&viewport.isMobile=false&viewport.deviceScaleFactor=2&viewport.width=1920&viewport.height=1080`}
+                     alt={`${project.title} live preview`}
+                     className="w-full h-full object-cover"
+                   />
+                 </a>
+               ) : project.imageUrl ? (
+                 /* Project Image with Fallback */
+                 <div className="w-full h-full pt-4 sm:pt-5 relative">
                    <img
                      src={project.imageUrl}
                      alt={`${project.title} screenshot`}
@@ -133,11 +151,12 @@ export const ProjectSection: React.FC<ProjectSectionProps> = ({ project, index }
                        if (fallback) fallback.style.display = 'block';
                      }}
                    />
-                   <div className="w-full h-full p-4 sm:p-6 lg:p-8 pt-8 sm:pt-12 hidden">
+                   <div className="w-full h-full p-4 sm:p-6 lg:p-8 hidden">
                      <DiagramWrapper type={project.diagramType} />
                    </div>
                  </div>
                ) : (
+                 /* Fallback to Diagram */
                  <div className="w-full h-full p-4 sm:p-6 lg:p-8 pt-8 sm:pt-12">
                    <DiagramWrapper type={project.diagramType} />
                  </div>

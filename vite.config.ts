@@ -8,6 +8,14 @@ export default defineConfig(({ mode }) => {
       server: {
         port: 3000,
         host: '0.0.0.0',
+        // CORS proxy for external images (like Microlink)
+        proxy: {
+          '/api/microlink': {
+            target: 'https://api.microlink.io',
+            changeOrigin: true,
+            rewrite: (path) => path.replace(/^\/api\/microlink/, ''),
+          }
+        }
       },
       plugins: [react()],
       define: {
@@ -17,6 +25,7 @@ export default defineConfig(({ mode }) => {
       resolve: {
         alias: {
           '@': path.resolve(__dirname, '.'),
+          '@lib': path.resolve(__dirname, './lib'),
         }
       }
     };

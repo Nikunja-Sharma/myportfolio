@@ -167,6 +167,26 @@ export const SKILLS: SkillCategory[] = [
 // Real Projects Data (Requirements 4.1, 4.2, 4.3, 4.6)
 export const PROJECTS: Project[] = [
   {
+    id: "captionify",
+    title: "Captionify",
+    description: "Audio to Transcript with millisecond-accurate word-level timestamps. Neural transcription engine supporting 30+ languages with instant SRT/VTT export.",
+    techStack: ["React", "Node.js", "Whisper Large v3 Turbo", "TypeScript", "Neural AI"],
+    features: [
+      "Word-level timestamps with ±1ms precision for automated video editing",
+      "30+ languages with native accuracy and dialect detection",
+      "Instant SRT/VTT export validated for YouTube, Vimeo, Netflix standards",
+      "Speaker diarization with voiceprint ID mapping",
+      "API access and custom integrations for enterprise"
+    ],
+    category: "web",
+    featured: true,
+    diagramType: 'ai',
+    githubUrl: "https://github.com/nikunja-sarma/captionify",
+    liveUrl: "https://www.captionify.pro/",
+    linkpreview: true,
+    imageUrl: "/images/projects/captionify.jpg"
+  },
+  {
     id: "aquariusly",
     title: "Aquariusly",
     description: "Multi-LLM platform providing unified access to 300+ AI models including ChatGPT, Claude, Gemini, Grok, DeepSeek, and more",
@@ -181,7 +201,7 @@ export const PROJECTS: Project[] = [
     featured: true,
     diagramType: 'ai',
     githubUrl: "https://github.com/nikunja-sarma/aquariusly-app",
-    liveUrl: "https://aquariusly.pro",
+    liveUrl: "https://www.aquariusly.pro",
     imageUrl: "/images/projects/aquariusly.jpg"
   },
   {
@@ -199,7 +219,7 @@ export const PROJECTS: Project[] = [
     featured: true,
     diagramType: 'marketplace',
     githubUrl: "https://github.com/nikunja-sarma/event-management-app",
-    liveUrl: "https://events.nikunjasarma.dev",
+    liveUrl: null,
     imageUrl: "/images/projects/event-management.jpg"
   },
   {
@@ -216,6 +236,7 @@ export const PROJECTS: Project[] = [
     category: "iot",
     featured: true,
     diagramType: 'oms',
+    liveUrl: null,
     githubUrl: "https://github.com/nikunja-sarma/iot-poultry-monitoring",
     imageUrl: "/images/projects/iot-poultry.jpg"
   },

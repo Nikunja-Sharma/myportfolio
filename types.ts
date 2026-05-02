@@ -9,6 +9,7 @@ export interface Project {
   diagramType: 'marketplace' | 'oms' | 'auth' | 'ai' | 'cicd';
   githubUrl?: string;
   liveUrl?: string;
+  linkpreview?: boolean
   imageUrl?: string;
   category: 'web' | 'mobile' | 'iot' | 'ai' | 'cli';
   featured: boolean;

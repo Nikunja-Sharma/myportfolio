@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, RefObject } from 'react';
+import { useState, useEffect, useRef, useCallback, RefObject } from 'react';
 
 interface NavSection {
   id: string;
@@ -20,7 +20,7 @@ export const useNavigation = (): UseNavigationReturn => {
   const scrollTimeoutRef = useRef<NodeJS.Timeout>();
 
   // Register a section for navigation
-  const registerSection = (id: string, label: string, ref: RefObject<HTMLElement>) => {
+  const registerSection = useCallback((id: string, label: string, ref: RefObject<HTMLElement>) => {
     setSections(prev => {
       const existing = prev.find(section => section.id === id);
       if (existing) {
@@ -30,10 +30,10 @@ export const useNavigation = (): UseNavigationReturn => {
       }
       return [...prev, { id, label, ref }];
     });
-  };
+  }, []);
 
   // Smooth scroll to section
-  const handleSectionClick = (sectionId: string) => {
+  const handleSectionClick = useCallback((sectionId: string) => {
     const section = sections.find(s => s.id === sectionId);
     if (section?.ref.current) {
       setIsScrolling(true);
@@ -62,7 +62,7 @@ export const useNavigation = (): UseNavigationReturn => {
         setIsScrolling(false);
       }, 1000);
     }
-  };
+  }, [sections]);
 
   // Intersection Observer for active section detection
   useEffect(() => {
