@@ -17,6 +17,9 @@ const TimelineItem: React.FC<TimelineItemProps> = ({ experience, index, isLast }
   const [isExpanded, setIsExpanded] = useState(false);
   
   const formatDateRange = (startDate: string, endDate?: string) => {
+    if (endDate && startDate === endDate) {
+      return startDate;
+    }
     return `${startDate} - ${endDate || 'Present'}`;
   };
 

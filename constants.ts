@@ -3,41 +3,55 @@ import { Project, PersonalInfo, WorkExperience, Education, Certification, SkillC
 // Personal Information (Requirements 2.1, 2.2, 2.3, 2.4, 2.5)
 export const PERSONAL_INFO: PersonalInfo = {
   name: "Nikunja Sarma",
-  title: "Full-stack developer since September 2024",
+  title: "Full-stack developer & Product Builder",
   location: "Nalbari, Assam, India",
   phone: "+91 60030-75083",
   email: "xnikunja@gmail.com",
-  summary: "Full-stack developer with expertise in modern web technologies and cloud platforms. Currently working at Synthweb on international multivendor OMS project, focusing on scalable distributed systems and production-grade architecture.",
+  summary: "Full-stack developer with expertise in modern web technologies, AI integration, and scalable distributed systems. Currently not working anywhere — building products, experimenting with AI products, and actively looking for new opportunities.",
   currentRole: {
-    position: "Full Stack Developer",
-    company: "Synthweb",
+    position: "Independent Product Builder",
+    company: "Independent",
     startDate: "2025",
-    description: "Working on international multivendor OMS project with focus on scalable distributed systems"
+    description: "Currently not working anywhere — focusing on building products and experimenting with AI products and modern web technologies. Currently looking for new opportunities."
   }
 };
 
 // Work Experience Data
 export const WORK_EXPERIENCE: WorkExperience[] = [
   {
+    id: "independent",
+    position: "Independent Product Builder",
+    company: "Independent",
+    startDate: "2025",
+    endDate: undefined,
+    description: "Currently not working anywhere — building products, experimenting with AI products, and actively looking for new opportunities",
+    achievements: [
+      "Building and shipping developer tools and products (such as isdev.in, Aquariusly, Captionify)",
+      "Experimenting with multi-model AI architectures, speech-to-text models, and agentic workflows",
+      "Designing and developing production-ready full-stack web applications"
+    ],
+    technologies: ["Next.js", "React.js","LangChain","LangSmith","LangGraph", "TypeScript", "Node.js","Go","Python", "AI/ML APIs", "Whisper", "PostgreSQL"]
+  },
+  {
     id: "synthweb",
     position: "Full Stack Developer",
     company: "Synthweb",
-    startDate: "2025",
-    endDate: undefined,
-    description: "Currently working on international multivendor OMS project",
+    startDate: "Oct 2025",
+    endDate: "August 2026",
+    description: "Worked on international multivendor OMS project with focus on scalable distributed systems",
     achievements: [
       "Developing scalable distributed systems for multivendor OMS project",
       "Implementing production-grade architecture solutions",
       "Working with international team on complex OMS platform"
     ],
-    technologies: ["Node.js", "React.js", "TypeScript", "MongoDB", "AWS"]
+    technologies: ["Node.js", "NestJS","Express","Go","Python", "React.js", "TypeScript", "MongoDB","PostgreSQL","RabbitMQ","AWS"]
   },
   {
     id: "appopen",
     position: "Full Stack Developer",
     company: "Appopen",
-    startDate: "2024",
-    endDate: "2025",
+    startDate: "Sep 2024",
+    endDate: "June 2025",
     description: "Worked for 8 months on AI-based website builder platform",
     achievements: [
       "Developed AI-powered website builder with automated design generation",
@@ -166,6 +180,31 @@ export const SKILLS: SkillCategory[] = [
 
 // Real Projects Data (Requirements 4.1, 4.2, 4.3, 4.6)
 export const PROJECTS: Project[] = [
+  {
+    id: "isdev",
+    title: "isdev.in",
+    description: "The Developer Identity Platform. Claim your custom username.isdev.in subdomain with instant global Cloudflare DNS propagation, auto-provisioned SSL certificates, and enterprise DDoS protection.",
+    techStack: ["Next.js", "TypeScript", "Node.js", "Cloudflare DNS", "REST API", "DNS CLI", "SSL/TLS"],
+    features: [
+      "Instant global DNS propagation powered by Cloudflare edge network",
+      "Automatic SSL certificate generation and zero-config provisioning",
+      "Full DNS record management (A, AAAA, CNAME, TXT, MX)",
+      "Provider-agnostic routing to Vercel, Netlify, custom VPS, or home servers",
+      "Developer CLI and REST API to manage infrastructure and automate records",
+      "Enterprise-grade Cloudflare DDoS protection with 100% uptime SLA"
+    ],
+    metrics: [
+      { name: "Propagation", value: "<1s" },
+      { name: "Uptime", value: "100%" },
+      { name: "SSL", value: "Auto" }
+    ],
+    category: "web",
+    featured: true,
+    diagramType: 'cicd',
+    liveUrl: "https://isdev.in",
+    linkpreview: true,
+    imageUrl: "/images/projects/isdev.jpg"
+  },
   {
     id: "captionify",
     title: "Captionify",

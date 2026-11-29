@@ -41,7 +41,9 @@ export const About: React.FC = () => {
                   <div className="w-2 h-2 bg-primary rounded-full mt-2 flex-shrink-0" />
                   <div>
                     <h3 className="text-lg font-semibold text-textPrimary mb-2">
-                      Currently at {currentRole.company}
+                      {currentRole.company.toLowerCase().includes('independent')
+                        ? 'Current Status: Building Products & AI Experimentation'
+                        : `Currently at ${currentRole.company}`}
                     </h3>
                     <p className="text-textSecondary mb-3">
                       {currentRole.description}
