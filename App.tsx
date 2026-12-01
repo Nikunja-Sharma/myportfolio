@@ -16,7 +16,14 @@ import { PROJECTS, SKILLS, CERTIFICATIONS } from './constants';
 import { ContactFormData } from './types';
 import { initializeEmailService } from './services/emailService';
 
+const RESUME_REDIRECT_URL =
+  'https://drive.google.com/drive/folders/1ffk08sGYlu8J3bxzzA5z4TZucmfXQbn-?usp=drive_link';
+
 const App: React.FC = () => {
+  const isResumeRedirect =
+    typeof window !== 'undefined' &&
+    window.location.pathname.replace(/\/+$/, '').toLowerCase() === '/resume';
+
   const { activeSection, sections, handleSectionClick, registerSection } = useNavigation();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   
@@ -42,8 +49,16 @@ const App: React.FC = () => {
     console.log('Contact form submitted via legacy handler:', data);
   };
 
+  useEffect(() => {
+    if (isResumeRedirect) {
+      window.location.replace(RESUME_REDIRECT_URL);
+    }
+  }, [isResumeRedirect]);
+
   // Initialize email service and register sections with navigation
   useEffect(() => {
+    if (isResumeRedirect) return;
+
     // Initialize EmailJS service
     initializeEmailService();
     
@@ -56,7 +71,21 @@ const App: React.FC = () => {
     registerSection('stack', 'Stack', stackRef);
     registerSection('resume', 'Resume', resumeRef);
     registerSection('contact', 'Contact', contactRef);
-  }, [registerSection]);
+  }, [registerSection, isResumeRedirect]);
+
+  if (isResumeRedirect) {
+    return (
+      <div className="min-h-screen bg-background text-textPrimary font-mono flex flex-col items-center justify-center p-6 text-center">
+        <p className="text-sm text-textMuted mb-3">Redirecting to resume...</p>
+        <a
+          href={RESUME_REDIRECT_URL}
+          className="text-primary underline hover:text-primary/80 text-sm"
+        >
+          Click here if you are not redirected automatically
+        </a>
+      </div>
+    );
+  }
 
   return (
     <div className="min-h-screen bg-background text-textPrimary font-sans antialiased selection:bg-primary/30 selection:text-white">

@@ -1,4 +1,16 @@
 {
+  "redirects": [
+    {
+      "source": "/resume",
+      "destination": "https://drive.google.com/drive/folders/1ffk08sGYlu8J3bxzzA5z4TZucmfXQbn-?usp=drive_link",
+      "permanent": false
+    },
+    {
+      "source": "/resume/",
+      "destination": "https://drive.google.com/drive/folders/1ffk08sGYlu8J3bxzzA5z4TZucmfXQbn-?usp=drive_link",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/(.*)",
