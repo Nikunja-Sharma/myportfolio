@@ -16,13 +16,23 @@ import { PROJECTS, SKILLS, CERTIFICATIONS } from './constants';
 import { ContactFormData } from './types';
 import { initializeEmailService } from './services/emailService';
 
-const RESUME_REDIRECT_URL =
-  'https://drive.google.com/drive/folders/1ffk08sGYlu8J3bxzzA5z4TZucmfXQbn-?usp=drive_link';
+const REDIRECT_ROUTES: Record<string, { label: string; url: string }> = {
+  '/resume': {
+    label: 'resume',
+    url: 'https://drive.google.com/drive/folders/1ffk08sGYlu8J3bxzzA5z4TZucmfXQbn-?usp=drive_link',
+  },
+  '/linkedin': {
+    label: 'LinkedIn',
+    url: 'https://www.linkedin.com/in/nikunja-sarma/',
+  },
+};
 
 const App: React.FC = () => {
-  const isResumeRedirect =
-    typeof window !== 'undefined' &&
-    window.location.pathname.replace(/\/+$/, '').toLowerCase() === '/resume';
+  const normalizedPath =
+    typeof window !== 'undefined'
+      ? window.location.pathname.replace(/\/+$/, '').toLowerCase()
+      : '';
+  const redirectTarget = REDIRECT_ROUTES[normalizedPath];
 
   const { activeSection, sections, handleSectionClick, registerSection } = useNavigation();
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
@@ -50,14 +60,14 @@ const App: React.FC = () => {
   };
 
   useEffect(() => {
-    if (isResumeRedirect) {
-      window.location.replace(RESUME_REDIRECT_URL);
+    if (redirectTarget) {
+      window.location.replace(redirectTarget.url);
     }
-  }, [isResumeRedirect]);
+  }, [redirectTarget]);
 
   // Initialize email service and register sections with navigation
   useEffect(() => {
-    if (isResumeRedirect) return;
+    if (redirectTarget) return;
 
     // Initialize EmailJS service
     initializeEmailService();
@@ -71,14 +81,14 @@ const App: React.FC = () => {
     registerSection('stack', 'Stack', stackRef);
     registerSection('resume', 'Resume', resumeRef);
     registerSection('contact', 'Contact', contactRef);
-  }, [registerSection, isResumeRedirect]);
+  }, [registerSection, redirectTarget]);
 
-  if (isResumeRedirect) {
+  if (redirectTarget) {
     return (
       <div className="min-h-screen bg-background text-textPrimary font-mono flex flex-col items-center justify-center p-6 text-center">
-        <p className="text-sm text-textMuted mb-3">Redirecting to resume...</p>
+        <p className="text-sm text-textMuted mb-3">Redirecting to {redirectTarget.label}...</p>
         <a
-          href={RESUME_REDIRECT_URL}
+          href={redirectTarget.url}
           className="text-primary underline hover:text-primary/80 text-sm"
         >
           Click here if you are not redirected automatically
