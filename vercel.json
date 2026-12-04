@@ -19,6 +19,56 @@
       "source": "/linkedin/",
       "destination": "https://www.linkedin.com/in/nikunja-sarma/",
       "permanent": false
+    },
+    {
+      "source": "/github",
+      "destination": "https://github.com/Nikunja-Sharma/",
+      "permanent": false
+    },
+    {
+      "source": "/github/",
+      "destination": "https://github.com/Nikunja-Sharma/",
+      "permanent": false
+    },
+    {
+      "source": "/cal",
+      "destination": "https://cal.com/nikunja",
+      "permanent": false
+    },
+    {
+      "source": "/cal/",
+      "destination": "https://cal.com/nikunja",
+      "permanent": false
+    },
+    {
+      "source": "/quickchat",
+      "destination": "https://cal.com/nikunja/quickchat",
+      "permanent": false
+    },
+    {
+      "source": "/quickchat/",
+      "destination": "https://cal.com/nikunja/quickchat",
+      "permanent": false
+    },
+    {
+      "source": "/discussion",
+      "destination": "https://cal.com/nikunja/discussion",
+      "permanent": false
+    },
+    {
+      "source": "/discussion/",
+      "destination": "https://cal.com/nikunja/discussion",
+      "permanent": false
+    },
+    {
+      "source": "/discussion",
+      "destination": "https://cal.com/nikunja/discussion",
+      "permanent": false
+    },
+    {
+      "source": "/cal/discussion/",
+      "destination": "https://cal.com/nikunja/discussion",
+      "permanent": false
     }
   ],
   "rewrites": [

@@ -25,6 +25,22 @@ const REDIRECT_ROUTES: Record<string, { label: string; url: string }> = {
     label: 'LinkedIn',
     url: 'https://www.linkedin.com/in/nikunja-sarma/',
   },
+  '/github': {
+    label: 'GitHub',
+    url: 'https://github.com/Nikunja-Sharma/',
+  },
+  '/cal': {
+    label: 'Cal.com',
+    url: 'https://cal.com/nikunja',
+  },
+  '/cal/quick': {
+    label: 'Cal.com Quick Chat',
+    url: 'https://cal.com/nikunja/quickchat',
+  },
+  '/cal/discussion': {
+    label: 'Cal.com Discussion',
+    url: 'https://cal.com/nikunja/discussion',
+  },
 };
 
 const App: React.FC = () => {
